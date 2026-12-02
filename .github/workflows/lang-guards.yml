@@ -19,7 +19,7 @@ jobs:
   rust:
     permissions:
       contents: read
-    uses: krizaka/.github/.github/workflows/rust-quality.yml@35a531bc0134861443e97bec7605736518b04ebf # main
+    uses: krizaka/.github/.github/workflows/rust-quality.yml@5b8dc8790643e7f5dcebd95679aa5a2daa30c2ba # main
     with:
       working-directory: .
       runs-on: macos-latest
