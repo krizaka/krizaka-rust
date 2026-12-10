@@ -1,0 +1,35 @@
+// What krizaka-rust is made of, current and target (ADR-027). `rust` is a system of the org family (@krizaka/org), so this
+// file extends it and never declares it. The rules are the root crate; the Tauri glue is the plugin; the site is rust.krizaka.com.
+model {
+  extend rust {
+    kit = library 'krizaka-rust crate' {
+      description 'The rules every Krizaka Mac app shares, in pure Rust with no Tauri dependency: folder scope, files, the drop gate, the navigation guard, deep links, menu checks, secrets, settings, the update channel.'
+      technology 'Rust'
+      metadata {
+        repo 'krizaka-rust'
+        adr 'ADR-005'
+      }
+    }
+
+    plugin = library 'tauri-plugin-krizaka' {
+      description 'The Tauri 2 glue that applies the crate in an app: commands, events, the Keychain, the native menu, RunEvent::Opened. It decides nothing the crate does not check.'
+      technology 'Rust, Tauri 2'
+      metadata {
+        repo 'krizaka-rust'
+        path 'plugin'
+        adr 'ADR-005'
+      }
+    }
+
+    site = site 'rust.krizaka.com' {
+      description 'The API documentation (cargo doc) and the French and English home, built from site/page.tpl.html and published from a green main.'
+      technology 'cargo doc, shell, GitHub Pages'
+      metadata {
+        repo 'krizaka-rust'
+        path 'site'
+      }
+    }
+  }
+
+  rust.plugin -> rust.kit 'asks it to decide every grant, path, link and menu'
+}
