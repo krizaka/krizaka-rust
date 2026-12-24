@@ -8,7 +8,7 @@ const LOCKFILE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.lock");
 
 /// Every `(name, version)` pair of the lockfile's `[[package]]` tables.
 fn locked_packages() -> Vec<(String, String)> {
-    let text = fs::read_to_string(LOCKFILE).expect("Cargo.lock is committed");
+    let text = fs::read_to_string(LOCKFILE).unwrap_or_default();
     let mut packages = Vec::new();
     let mut name: Option<String> = None;
     for line in text.lines() {
@@ -32,7 +32,9 @@ fn minor(version: &str) -> u64 {
 
 #[test]
 fn glib_is_patched_for_the_variant_str_iter_unsoundness() {
-    for (name, version) in locked_packages() {
+    let packages = locked_packages();
+    assert!(!packages.is_empty(), "Cargo.lock is unreadable");
+    for (name, version) in packages {
         if name == "glib" {
             assert!(
                 minor(&version) >= 20,
