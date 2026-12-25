@@ -13,8 +13,9 @@ import SiteRoot, { CONTENT, Top } from "./components/SiteRoot";
    shown, in the French frame. */
 export const metadata: Metadata = { title: `404 · ${SITE_NAME}`, robots: { index: false }, icons: ICONS };
 
-/** The address's prefix picks the language; outside both prefixes, the language of `/`. */
-const PICK_LANGUAGE = `(function(d){var prefix=location.pathname.split("/")[1];d.lang=${JSON.stringify(LOCALES)}.includes(prefix)?prefix:"${ROOT_LOCALE}";d.dataset.address=d.lang})(document.documentElement)`;
+/** The address's prefix picks the language; outside both prefixes, the language of `/`. A fixed text, never built from a value: the
+    404 test opens an address in each of `LOCALES`. */
+const PICK_LANGUAGE = `(function(d){d.lang=/^\\/en(\\/|$)/.test(location.pathname)?"en":"fr";d.dataset.address=d.lang})(document.documentElement)`;
 
 export default function GlobalNotFound() {
   return (
