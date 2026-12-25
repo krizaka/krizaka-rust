@@ -1,7 +1,7 @@
 //! The update channel of a Mac app: `stable` by default, `beta` when the person (or the product's admin) chooses it.
 //!
 //! The channel is data: the product gives the feed address as a template with `{channel}` (for instance
-//! `https://github.com/krizaka/verikora/releases/download/desktop-{channel}/latest.json`), the kit fills it.
+//! `https://downloads.acme.example/desktop-{channel}/latest.json`), the kit fills it.
 //!
 //! What the kit wires, and what it does not:
 //! - it stores the channel on the Mac and gives the feed of that channel ([`feed_url`]: HTTPS, no credentials, names the
@@ -162,8 +162,7 @@ pub fn require_pubkey(updater: Option<&serde_json::Value>) -> Result<(), Missing
 mod tests {
     use super::*;
 
-    const FEED: &str =
-        "https://github.com/krizaka/verikora/releases/download/desktop-{channel}/latest.json";
+    const FEED: &str = "https://downloads.acme.example/desktop-{channel}/latest.json";
 
     #[test]
     fn stable_is_the_default_and_a_channel_reads_back_from_its_name() {
@@ -181,7 +180,7 @@ mod tests {
     fn the_feed_names_the_channel() {
         assert_eq!(
             feed_url(FEED, Channel::Beta).unwrap().as_str(),
-            "https://github.com/krizaka/verikora/releases/download/desktop-beta/latest.json"
+            "https://downloads.acme.example/desktop-beta/latest.json"
         );
         assert!(feed_url(FEED, Channel::Stable)
             .unwrap()
