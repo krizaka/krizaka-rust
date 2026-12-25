@@ -1,0 +1,78 @@
+@import "tailwindcss";
+/* The Krizaka preset: @krizaka/tokens (every --kz-* colour, radius and font of both themes) mapped to the Tailwind theme, with the product
+   register of `<html data-surface="product">`. */
+@import "@krizaka/tailwind";
+/* The classes the @krizaka/ui primitives use, read from the built package, and the styles of its page blocks. */
+@import "@krizaka/ui/tailwind.css";
+@import "@krizaka/ui/blocks.css";
+
+/* The files of @krizaka/fonts, loaded by next/font/local (app/fonts.ts), in the roles of the register: the text and the titles. The
+   register sets the code in the system's monospace. */
+:root {
+  --kz-font-sans: var(--font-kz-text), "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --kz-font-product-display: var(--font-kz-title), "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* The height the sticky bar covers: the anchors and the keyboard's stops land under it. */
+  --kz-anchor-offset: 6rem;
+}
+
+@layer base {
+  :focus-visible { outline: 2px solid var(--kz-ring); outline-offset: 3px; }
+}
+
+/* The window keeps the bar's height free when it brings an anchor or a keyboard stop into view; the headings of a section give up
+   their own margin, so an anchor does not land twice as low. */
+html { scroll-padding-top: var(--kz-anchor-offset); background: var(--kz-surface-0); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.kz-section :is(h2, h3)[id] { scroll-margin-top: 0; }
+body {
+  margin: 0;
+  background: var(--kz-surface-0);
+  color: var(--kz-text-primary);
+  font-family: var(--kz-font-sans);
+}
+
+/* ─── The frame's targets: 44 px high until the library does it (krizaka-internal#8092) ─── */
+.kz-site-foot a, .kz-site-bar :is(a, button) { min-height: 2.75rem; }
+.kz-site-foot a { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; }
+/* The signature stays on the frame's edge, and the wrapped rows of the legal line keep the distance of the boards. */
+.kz-site-foot a[aria-label="Krizaka"] { margin-inline: -3px; }
+.kz-site-foot div:has(> a[aria-label="Krizaka"]) { row-gap: 0; }
+.kz-site-bar button { min-width: 2.75rem; }
+/* The version keeps the badge of the library, drawn at its own height in the middle of the target. */
+.kz-site-foot div:has(> a[aria-label="Krizaka"]) > a[href$="/CHANGELOG.md"] { position: relative; isolation: isolate; border-color: transparent; background: none; }
+.kz-site-foot div:has(> a[aria-label="Krizaka"]) > a[href$="/CHANGELOG.md"]::before {
+  content: "";
+  position: absolute;
+  inset: 0.625rem 0;
+  z-index: -1;
+  border: 1px solid var(--kz-border-subtle);
+  border-radius: var(--kz-radius-sm);
+  background: var(--kz-surface-2);
+}
+
+/* ─── The home ─── */
+/* `PageHero` puts its `aside` above the title under 720 px and keeps two columns down to 721 px (krizaka-internal#8090). Here the
+   aside is the lead, the state and the action: it stays after the title, and the two columns start at 75rem. */
+@media (max-width: 74.999rem) {
+  .lib-hero > .kz-frame { grid-template-columns: minmax(0, 1fr); }
+  .lib-hero .kz-hero-aside { order: 0; justify-content: flex-start; }
+}
+
+/* ─── The page of an unknown address ─── */
+/* `ErrorPage` centres its block and draws the code as a large outline in the accent (krizaka-internal#8094). Here the block starts on
+   the frame's left edge, the code is a small « 404 » in ink above the title, and the title has the register's weight. */
+.lib-missing.kz-tpl-error { --kz-hero-top: clamp(4rem, 10vw, 7rem); justify-items: start; text-align: start; }
+.lib-missing.kz-tpl-error .kz-tpl-error-code {
+  font-size: var(--kz-type-body-lg-size);
+  line-height: var(--kz-type-body-lg-line-height);
+  font-weight: 550;
+  letter-spacing: 0;
+  color: var(--kz-text-primary);
+  -webkit-text-stroke: 0;
+}
+.lib-missing.kz-tpl-error h1 { font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
+/* The one 404.html holds both languages: the address picks one (app/global-not-found.tsx); without JavaScript, both messages in the
+   French frame. */
+html:not([data-address="en"]) [data-frame="en"],
+html[data-address="fr"] [data-message="en"],
+html[data-address="en"] :is([data-frame="fr"], [data-message="fr"]) { display: none; }
