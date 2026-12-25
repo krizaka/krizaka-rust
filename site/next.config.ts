@@ -9,7 +9,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: { unoptimized: true },
   // One 404 for both languages: the root layout is the one of a language (app/[locale]), so the global one is the way.
-  experimental: { globalNotFound: true },
+  experimental: { globalNotFound: true, agentUpgrade: false },
+  // `next dev` writes no AGENTS.md here: the repository has one contract, at its root.
+  agentRules: false,
 };
 
 export default nextConfig;
