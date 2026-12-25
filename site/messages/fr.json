@@ -1,0 +1,75 @@
+{
+  "bar": {
+    "aria": "Navigation principale",
+    "skip": "Aller au contenu",
+    "start": "Démarrer",
+    "reference": "Documentation de l’API",
+    "githubAria": "Krizaka Rust sur GitHub",
+    "theme": "Thème",
+    "language": "Langue",
+    "open": "Ouvrir le menu",
+    "close": "Fermer le menu",
+    "preferences": "Préférences"
+  },
+  "footer": {
+    "aria": "Pied de page",
+    "family": "Famille Krizaka",
+    "own": "Ce site",
+    "blog": "Blogue",
+    "source": "Code source",
+    "license": "Licence {license}",
+    "changelog": "Journal des changements"
+  },
+  "chrome": {
+    "copy": "Copier",
+    "copied": "Copié"
+  },
+  "notFound": {
+    "title": "Page introuvable.",
+    "body": "Cette page n’existe pas dans la documentation de Krizaka Rust.",
+    "back": "Retour à la documentation"
+  },
+  "home": {
+    "hero": {
+      "promise": "Le socle commun des apps Mac de Krizaka.",
+      "lead": "Dossiers autorisés, fichiers, garde de navigation, liens profonds, menu, secrets et canal de mise à jour : écrits une fois pour Tauri 2.",
+      "stage": "En développement.",
+      "release": "Pas encore sur crates.io : on dépend du dépôt, à un tag.",
+      "action": "Lire la documentation de l’API"
+    },
+    "install": {
+      "label": "Pour l’utiliser"
+    },
+    "facts": {
+      "version": "Version",
+      "rust": "Rust",
+      "orLater": "{version} ou plus récent",
+      "tauri": "Tauri",
+      "license": "Licence"
+    },
+    "example": {
+      "title": "Un exemple, d’après un test.",
+      "lead": "Ce que ça garantit, par un exemple : un chemin hors du dossier autorisé est refusé (.. compris).",
+      "source": "Le test qu’il reprend ({path})",
+      "comments": {
+        "grant": "un dossier autorisé par l'utilisateur",
+        "outside": "hors du dossier : refusé, jamais lu"
+      }
+    },
+    "crates": {
+      "title": "Documentation de l’API.",
+      "crate": "Crate",
+      "what": "Ce que c’est",
+      "version": "Version",
+      "hooks": {
+        "krizaka_rust": "Les règles : Rust pur, sans dépendance à Tauri, testées sur n’importe quelle machine.",
+        "tauri_plugin_krizaka": "La colle qui applique les règles : commandes, événements, Trousseau, menu natif."
+      },
+      "built": "Construit par cargo doc à chaque main verte.",
+      "language": "La documentation de l’API est en anglais."
+    },
+    "closing": {
+      "title": "Pour l’utiliser."
+    }
+  }
+}

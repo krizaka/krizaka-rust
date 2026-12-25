@@ -1,0 +1,75 @@
+{
+  "bar": {
+    "aria": "Main navigation",
+    "skip": "Skip to the content",
+    "start": "Get started",
+    "reference": "API documentation",
+    "githubAria": "Krizaka Rust on GitHub",
+    "theme": "Theme",
+    "language": "Language",
+    "open": "Open the menu",
+    "close": "Close the menu",
+    "preferences": "Preferences"
+  },
+  "footer": {
+    "aria": "Footer",
+    "family": "Krizaka family",
+    "own": "This site",
+    "blog": "Blog",
+    "source": "Source",
+    "license": "{license} licence",
+    "changelog": "Changelog"
+  },
+  "chrome": {
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "notFound": {
+    "title": "Page not found.",
+    "body": "This page does not exist in the Krizaka Rust documentation.",
+    "back": "Back to the documentation"
+  },
+  "home": {
+    "hero": {
+      "promise": "The shared base of Krizaka’s Mac apps.",
+      "lead": "Folder grants, scoped files, navigation guard, deep links, menu, secrets and the update channel: written once for Tauri 2.",
+      "stage": "In development.",
+      "release": "Not on crates.io yet: depend on the repository, at a tag.",
+      "action": "Read the API documentation"
+    },
+    "install": {
+      "label": "Use it"
+    },
+    "facts": {
+      "version": "Version",
+      "rust": "Rust",
+      "orLater": "{version} or later",
+      "tauri": "Tauri",
+      "license": "Licence"
+    },
+    "example": {
+      "title": "An example, after a test.",
+      "lead": "What it guarantees, by example: a path outside the granted folder is refused (.. included).",
+      "source": "The test it comes from ({path})",
+      "comments": {
+        "grant": "a folder the user granted",
+        "outside": "outside the folder: refused, never read"
+      }
+    },
+    "crates": {
+      "title": "API documentation.",
+      "crate": "Crate",
+      "what": "What it is",
+      "version": "Version",
+      "hooks": {
+        "krizaka_rust": "The rules: pure Rust, no Tauri dependency, tested on any machine.",
+        "tauri_plugin_krizaka": "The glue that applies the rules: commands, events, the Keychain, the native menu."
+      },
+      "built": "Built from cargo doc on every green main.",
+      "language": "The API documentation is in English."
+    },
+    "closing": {
+      "title": "Use it."
+    }
+  }
+}
