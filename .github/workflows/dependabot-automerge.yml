@@ -14,4 +14,4 @@ jobs:
     permissions:
       contents: write # gh pr merge --auto merges into the default branch
       pull-requests: write # arms auto-merge on the pull request
-    uses: krizaka/.github/.github/workflows/dependabot-automerge.yml@c060bf9431d49c8684d5d86726cc08eb04443b77 # main
+    uses: krizaka/.github/.github/workflows/dependabot-automerge.yml@a6ce56614b217bc065f1c7bbe51855b1b1262154 # main
