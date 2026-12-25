@@ -5,8 +5,8 @@
 //! tauri::Builder::default()
 //!     .plugin(tauri_plugin_krizaka::dialog::init())
 //!     .plugin(
-//!         tauri_plugin_krizaka::Builder::new("verikora")
-//!             .link_hosts(["www.verikora.com", "dev.verikora.com"])
+//!         tauri_plugin_krizaka::Builder::new("acme")
+//!             .link_hosts(["www.acme.example", "dev.acme.example"])
 //!             .link_prefixes(["/app", "/verify"])
 //!             .build(),
 //!     )
@@ -117,7 +117,7 @@ pub struct Builder {
 }
 
 impl Builder {
-    /// `scheme` is the product's deep-link scheme, lowercase (`verikora`), the one its Info.plist declares.
+    /// `scheme` is the product's deep-link scheme, lowercase (`acme`), the one its Info.plist declares.
     pub fn new(scheme: &str) -> Self {
         Builder {
             scheme: scheme.to_ascii_lowercase(),
@@ -129,7 +129,7 @@ impl Builder {
         }
     }
 
-    /// The product's web hosts whose links open the app (`www.verikora.com`).
+    /// The product's web hosts whose links open the app (`www.acme.example`).
     pub fn link_hosts<I: IntoIterator<Item = S>, S: Into<String>>(mut self, hosts: I) -> Self {
         self.hosts = hosts.into_iter().map(Into::into).collect();
         self
@@ -144,7 +144,7 @@ impl Builder {
         self
     }
 
-    /// A hosted web app a window of this app may show (`https://www.folioviv.com`): HTTPS, reduced to its origin.
+    /// A hosted web app a window of this app may show (`https://app.acme.example`): HTTPS, reduced to its origin.
     pub fn hosted_origin(mut self, origin: &str) -> Self {
         self.hosted.push(origin.to_string());
         self

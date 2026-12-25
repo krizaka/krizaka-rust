@@ -279,11 +279,11 @@ mod tests {
     fn labels() -> StandardLabels {
         let w = |s: &str| s.to_string();
         StandardLabels {
-            about: w("À propos de Verikora"),
-            hide: w("Masquer Verikora"),
+            about: w("À propos d’Acme"),
+            hide: w("Masquer Acme"),
             hide_others: w("Masquer les autres"),
             show_all: w("Tout afficher"),
-            quit: w("Quitter Verikora"),
+            quit: w("Quitter Acme"),
             edit: w("Édition"),
             undo: w("Annuler"),
             redo: w("Rétablir"),

@@ -24,7 +24,7 @@ Two crates in this repository:
 | `files` | Listing (folders first, hidden and partial files skipped, links never followed) and previewing (text, image, PDF) inside a grant, cut by the `Limits` of each call (entries, text, image, PDF, send: the app passes them, the kit has a default and a ceiling for each; a listing is sorted, then cut); one table gives the kind and the MIME of a file: both take a `ScopedPath`, never a bare path; a preview reads its metadata and content from one descriptor |
 | `access` | The one gate: a granted folder's file, or a file the OS reported as dropped on the window this session (one file, never its neighbours) |
 | `nav_guard` | A window stays on the app's own places (its local page `tauri://localhost`, a hosted app's HTTPS origin); a web link elsewhere opens in the browser; `file:`, `javascript:`, `data:`, other schemes, look-alike hosts are refused |
-| `deep_link` | `verikora://app/x?y` and the product's own web links become a route inside the app (`/app/x?y`), or are refused: other hosts, `//host`, `..`, credentials, routes outside the product's prefixes |
+| `deep_link` | `acme://app/x?y` and the product's own web links become a route inside the app (`/app/x?y`), or are refused: other hosts, `//host`, `..`, credentials, routes outside the product's prefixes |
 | `menu` | The native menu bar the page describes in its own words: ids, labels and accelerators checked; the standard shortcuts (⌘Q, ⌘C, ⌘V…) reserved for macOS |
 | `secrets` | Small secrets (the session token): key and value rules every store follows, an in-memory store for tests |
 | `settings` | Small JSON files read leniently (a damaged file reads as the default) and written atomically |
@@ -61,8 +61,8 @@ fn read_document(app: tauri::AppHandle, path: String) -> Result<Vec<u8>, Command
 tauri::Builder::default()
     .plugin(tauri_plugin_krizaka::dialog::init())                   // the folder picker, re-exported by the kit
     .plugin(
-        tauri_plugin_krizaka::Builder::new("verikora")              // the scheme the Info.plist declares
-            .link_hosts(["www.verikora.com", "dev.verikora.com"])
+        tauri_plugin_krizaka::Builder::new("acme")                  // the scheme the Info.plist declares
+            .link_hosts(["www.acme.example", "dev.acme.example"])
             .link_prefixes(["/app"])
             .build(),
     )
@@ -73,7 +73,7 @@ The window's capability lists `krizaka:default` (and `core:window:allow-start-dr
 bar); never `fs`, `shell` or `opener`. The app registers the folder picker with `tauri_plugin_krizaka::dialog::init()` (re-exported: no dependency of its
 own); a plugin registered from inside another plugin's setup deadlocks Tauri. Start an app from [`krizaka-template`](https://github.com/krizaka/krizaka-template) (target `desktop`; it was the `template-tauri-app` repository until 2026-10-30, now `krizaka-template-desktop`).
 
-Extracted from Sovkora Desktop (`krizaka/sovkora`, `apps/desktop`), whose tests came with it. macOS first (Apple Silicon, macOS 14+).
+macOS first (Apple Silicon, macOS 14+).
 
 ## Errors
 
@@ -91,7 +91,7 @@ The `code` is the contract (snake_case, never renamed): all of them are listed, 
 
 ## Film tooling (`film/`, `.github/actions/film`)
 
-The journeys of the Mac apps (Verikora, Sovkora) are filmed the same way, with one implementation: WebDriver screenshots of the
+The journeys of the Mac apps are filmed the same way, with one implementation: WebDriver screenshots of the
 app window (`film.mjs`, no screen recording, no macOS permission), collapsed (blank start cut, idle stretches held at most 1.2 s),
 joined into one mp4 (`join-cli.mjs`, refuses under 3 screens: it counts the screens of the frame list, not the raw frames; `finish()` refuses under 30 raw frames and names the skipped captures and the last cause), the web clips trimmed (`trim-cli.mjs`), and a small client of the
 app's embedded WebDriver (`webdriver.mjs`). No dependency; `node --test film/test/*.test.mjs`. The composite action installs

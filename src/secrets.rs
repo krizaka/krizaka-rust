@@ -62,7 +62,7 @@ pub trait SecretStore: Send + Sync {
 // @fixed: room for `<product>.<name>` of the longest product, not a setting
 pub const MAX_KEY: usize = 64;
 
-/// A key is lowercase letters, digits, `.`, `-`, `_`, at most [`MAX_KEY`] characters (`verikora.session`). A refused key is not
+/// A key is lowercase letters, digits, `.`, `-`, `_`, at most [`MAX_KEY`] characters (`acme.session`). A refused key is not
 /// repeated in the error: the page may have put a secret in the wrong argument.
 pub fn check_key(key: &str) -> Result<(), SecretError> {
     let ok = !key.is_empty()
@@ -146,19 +146,16 @@ mod tests {
     #[test]
     fn a_session_is_stored_read_and_removed_twice_without_error() {
         let secrets = Checked(MemorySecrets::default());
-        assert_eq!(secrets.get("verikora.session").unwrap(), None);
-        secrets.set("verikora.session", TOKEN).unwrap();
-        assert_eq!(
-            secrets.get("verikora.session").unwrap().as_deref(),
-            Some(TOKEN)
-        );
+        assert_eq!(secrets.get("acme.session").unwrap(), None);
+        secrets.set("acme.session", TOKEN).unwrap();
+        assert_eq!(secrets.get("acme.session").unwrap().as_deref(), Some(TOKEN));
         secrets
-            .set("verikora.discovery.0", "{\"v\": 1, \"services\": []}")
+            .set("acme.discovery.0", "{\"v\": 1, \"services\": []}")
             .unwrap();
-        secrets.remove("verikora.session").unwrap();
-        secrets.remove("verikora.session").unwrap();
-        assert_eq!(secrets.get("verikora.session").unwrap(), None);
-        assert!(secrets.get("verikora.discovery.0").unwrap().is_some());
+        secrets.remove("acme.session").unwrap();
+        secrets.remove("acme.session").unwrap();
+        assert_eq!(secrets.get("acme.session").unwrap(), None);
+        assert!(secrets.get("acme.discovery.0").unwrap().is_some());
     }
 
     #[test]
