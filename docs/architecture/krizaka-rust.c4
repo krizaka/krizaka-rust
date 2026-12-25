@@ -22,8 +22,8 @@ model {
     }
 
     site = site 'rust.krizaka.com' {
-      description 'The API documentation (cargo doc) and the French and English home, built from site/page.tpl.html and published from a green main.'
-      technology 'cargo doc, shell, GitHub Pages'
+      description 'The API documentation (cargo doc) and the French and English home, a Next static export built from site/ and published from a green main.'
+      technology 'cargo doc, Next.js, GitHub Pages'
       metadata {
         repo 'krizaka-rust'
         path 'site'

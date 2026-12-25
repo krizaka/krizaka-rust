@@ -18,7 +18,7 @@ cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 git diff --exit-code -- plugin/permissions   # the generated permissions are committed as the build writes them
-site/build.sh /tmp/site                      # preview of rust.krizaka.com (home, FR and EN)
+(cd site && npm ci --ignore-scripts && npm run dev)   # preview of rust.krizaka.com (home, FR and EN)
 ```
 
 - Run them on what you changed before every push; CI (`.github/workflows/rust.yml`, on macOS) runs the same four checks.
