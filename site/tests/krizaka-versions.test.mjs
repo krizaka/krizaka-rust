@@ -8,10 +8,10 @@ const lock = JSON.parse(read("../package-lock.json"));
 const locked = (name) => lock.packages[`node_modules/@krizaka/${name}`].version;
 const isAtLeast = (version, floor) => version.localeCompare(floor, "en", { numeric: true }) >= 0;
 
-test("the site takes org 2, config 2 and one version of Krizaka UI, 5.14 or later", () => {
+test("the site takes org 2, config 2 and one version of Krizaka UI, 5.15 or later", () => {
   assert.ok(isAtLeast(locked("org"), "2.0.0"), `org ${locked("org")}`);
   assert.ok(isAtLeast(locked("config"), "2.0.0"), `config ${locked("config")}`);
-  assert.ok(isAtLeast(locked("ui"), "5.14.0"), `ui ${locked("ui")}`);
+  assert.ok(isAtLeast(locked("ui"), "5.15.0"), `ui ${locked("ui")}`);
   assert.deepEqual([locked("tokens"), locked("tailwind")], [locked("ui"), locked("ui")]);
 });
 
