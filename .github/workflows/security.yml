@@ -14,6 +14,6 @@ permissions: {}
 jobs:
   security:
     name: Security scan
-    uses: krizaka/.github/.github/workflows/security-scan.yml@4b949ddf19ec74552ad86c4d583e1ee8fc36589c # main
+    uses: krizaka/.github/.github/workflows/security-scan.yml@031a8841e935ffde11966d5ee2d45fd75f1dffbb # main
     permissions:
       contents: read
