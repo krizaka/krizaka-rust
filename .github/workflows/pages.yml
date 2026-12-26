@@ -29,7 +29,7 @@ jobs:
     name: Static site
     needs: checks
     if: ${{ !cancelled() && (needs.checks.result == 'success' || github.event_name == 'pull_request' || github.event_name == 'merge_group') }}
-    uses: krizaka/.github/.github/workflows/pages-site.yml@b8e5f55c4528d47704b4e0877eeb3de980d80073 # main
+    uses: krizaka/.github/.github/workflows/pages-site.yml@4b949ddf19ec74552ad86c4d583e1ee8fc36589c # main
     permissions:
       contents: read
       pages: write # deploys to GitHub Pages
