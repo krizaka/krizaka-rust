@@ -12,10 +12,7 @@
     "preferences": "Preferences"
   },
   "footer": {
-    "aria": "Footer",
-    "family": "Krizaka family",
     "own": "This site",
-    "blog": "Blog",
     "source": "Source",
     "license": "{license} licence",
     "changelog": "Changelog"
