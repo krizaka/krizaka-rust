@@ -14,9 +14,3 @@ test("the site takes org 2, config 2 and one version of Krizaka UI, 5.15 or late
   assert.ok(isAtLeast(locked("ui"), "5.15.0"), `ui ${locked("ui")}`);
   assert.deepEqual([locked("tokens"), locked("tailwind")], [locked("ui"), locked("ui")]);
 });
-
-test("the family strip shows the public members of @krizaka/org, none by exception", () => {
-  const strip = read("../app/components/FamilyStrip.tsx");
-  assert.match(strip, /member\.visibility === "public"/);
-  assert.doesNotMatch(strip, /SHOWN_BY_DECISION/);
-});

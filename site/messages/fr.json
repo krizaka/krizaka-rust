@@ -12,10 +12,7 @@
     "preferences": "Préférences"
   },
   "footer": {
-    "aria": "Pied de page",
-    "family": "Famille Krizaka",
     "own": "Ce site",
-    "blog": "Blogue",
     "source": "Code source",
     "license": "Licence {license}",
     "changelog": "Journal des changements"

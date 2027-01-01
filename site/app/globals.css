@@ -32,23 +32,8 @@ body {
 }
 
 /* ─── The frame's targets: 44 px high until the library does it (krizaka-internal#8092) ─── */
-.kz-site-foot a, .kz-site-bar :is(a, button) { min-height: 2.75rem; }
-.kz-site-foot a { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; }
-/* The signature stays on the frame's edge, and the wrapped rows of the legal line keep the distance of the boards. */
-.kz-site-foot a[aria-label="Krizaka"] { margin-inline: -3px; }
-.kz-site-foot div:has(> a[aria-label="Krizaka"]) { row-gap: 0; }
+.kz-site-bar :is(a, button) { min-height: 2.75rem; }
 .kz-site-bar button { min-width: 2.75rem; }
-/* The version keeps the badge of the library, drawn at its own height in the middle of the target. */
-.kz-site-foot div:has(> a[aria-label="Krizaka"]) > a[href$="/CHANGELOG.md"] { position: relative; isolation: isolate; border-color: transparent; background: none; }
-.kz-site-foot div:has(> a[aria-label="Krizaka"]) > a[href$="/CHANGELOG.md"]::before {
-  content: "";
-  position: absolute;
-  inset: 0.625rem 0;
-  z-index: -1;
-  border: 1px solid var(--kz-border-subtle);
-  border-radius: var(--kz-radius-sm);
-  background: var(--kz-surface-2);
-}
 
 /* ─── The home ─── */
 /* `PageHero` puts its `aside` above the title under 720 px and keeps two columns down to 721 px (krizaka-internal#8090). Here the
