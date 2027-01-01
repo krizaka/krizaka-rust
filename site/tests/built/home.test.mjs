@@ -56,6 +56,7 @@ test("the versions are the ones of the Cargo files", () =>
         [facts.license, field("Cargo.toml", "license")],
       ]);
       assert.match(await page.locator("footer").textContent(), new RegExp(`v${CRATES[0].version.replaceAll(".", "\\.")}`));
+      assert.doesNotMatch(await page.locator("footer").textContent(), /NEQ/, "the company's number stays on krizaka.com");
     }
   }));
 
