@@ -4,7 +4,7 @@
 
 ## Project context
 
-- What every Krizaka macOS app (Tauri 2) shares, written once. Governance of `krizaka/krizaka-rust`; decision: [ADR-005](https://github.com/krizaka/.github/blob/main/docs/adr/ADR-005-tauri-app-kit.md).
+- What every Krizaka macOS app (Tauri 2) shares, written once. Governance of `krizaka/krizaka-rust`.
 - Kind: `rust` · team: `krizaka` · registry entry: [repos.json](https://github.com/krizaka/.github/blob/main/repos.json).
 - Two crates. The **rules** (folder scope, files, the drop gate, the navigation guard, deep links, the menu checks, secrets, settings, the update channel) are the root crate `krizaka-rust`: pure Rust, no `tauri` dependency, tested on any machine. The **glue** that applies them (commands, events, the Keychain, the native menu, `RunEvent::Opened`) is `plugin/` (`tauri-plugin-krizaka`); it decides nothing the root crate does not check.
 - Not here: a product's commands, its sidecar, its messages, its brand. Those are the product's, started from [`krizaka-template`](https://github.com/krizaka/krizaka-template) (target `desktop`).
@@ -21,7 +21,7 @@ git diff --exit-code -- plugin/permissions   # the generated permissions are com
 (cd site && npm ci --ignore-scripts && npm run dev)   # preview of rust.krizaka.com (home, FR and EN)
 ```
 
-- Run them on what you changed before every push; CI (`.github/workflows/rust.yml`, on macOS) runs the same four checks.
+- Run them on what you changed before every push; CI (`.github/workflows/rust.yml`) runs the same four checks on macOS, and the rules alone on Linux.
 
 ## Architecture & conventions
 
