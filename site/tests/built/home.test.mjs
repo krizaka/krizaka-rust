@@ -56,7 +56,16 @@ test("the versions are the ones of the Cargo files", () =>
         [facts.license, field("Cargo.toml", "license")],
       ]);
       assert.match(await page.locator("footer").textContent(), new RegExp(`v${CRATES[0].version.replaceAll(".", "\\.")}`));
-      assert.doesNotMatch(await page.locator("footer").textContent(), /NEQ/, "the company's number stays on krizaka.com");
+    }
+  }));
+
+test("the footer names the company and its city, without its number, in both languages", () =>
+  withSite(async (open) => {
+    for (const locale of LOCALES) {
+      const page = await open({ path: addressOf(locale) });
+      const footer = await page.locator("footer").textContent();
+      assert.match(footer, /Technologies Krizaka Inc\. · Montréal/);
+      assert.doesNotMatch(footer, /NEQ/, "the company's number stays on krizaka.com");
     }
   }));
 
