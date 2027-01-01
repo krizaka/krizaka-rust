@@ -2,8 +2,7 @@
 
 [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=krizaka_krizaka-desktop&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=krizaka_krizaka-desktop) [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=krizaka_krizaka-desktop&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=krizaka_krizaka-desktop) [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=krizaka_krizaka-desktop&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=krizaka_krizaka-desktop) [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=krizaka_krizaka-desktop&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=krizaka_krizaka-desktop)
 
-What every Krizaka **macOS app** (Tauri 2) shares, written once. Decision:
-[ADR-005](https://github.com/krizaka/.github/blob/main/docs/adr/ADR-005-tauri-app-kit.md).
+What every Krizaka **macOS app** (Tauri 2) shares, written once.
 
 The site, <https://rust.krizaka.com>: a home in French (`/fr/`) and in English (`/en/`), and the API reference `cargo doc` writes
 (`/krizaka_rust/`, `/tauri_plugin_krizaka/`), published together from a green `main`. The home is a small Next static export in `site/`, drawn

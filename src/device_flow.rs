@@ -369,7 +369,7 @@ impl<'a> TokenVault<'a> {
         let Some(tokens) = self.load()? else {
             return Ok(None);
         };
-        let fresh = tokens.expires_at.map_or(true, |e| e > now + REFRESH_MARGIN);
+        let fresh = tokens.expires_at.is_none_or(|e| e > now + REFRESH_MARGIN);
         if fresh {
             return Ok(Some(tokens.access_token));
         }

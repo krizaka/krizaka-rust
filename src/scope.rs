@@ -382,6 +382,12 @@ mod tests {
             Err(ScopeError::Forbidden(_))
         ));
         assert!(matches!(
+            s.grant_with_home(Path::new("/usr"), Some(&home)),
+            Err(ScopeError::Forbidden(_))
+        ));
+        // Only a Mac has `/System`: elsewhere the folder does not exist, so it is not found before it is forbidden.
+        #[cfg(target_os = "macos")]
+        assert!(matches!(
             s.grant_with_home(Path::new("/System"), Some(&home)),
             Err(ScopeError::Forbidden(_))
         ));

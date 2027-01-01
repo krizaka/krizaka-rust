@@ -5,7 +5,7 @@ description = "The Tauri side of krizaka-rust: folder grants, dropped files, wat
 authors = ["Krizaka"]
 edition = "2021"
 license = "Apache-2.0"
-rust-version = "1.88"
+rust-version = "1.94"
 repository = "https://github.com/krizaka/krizaka-rust"
 links = "tauri-plugin-krizaka"
 
